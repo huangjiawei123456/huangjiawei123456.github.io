@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mancang · 个人开发实验室</title>
+  <meta name="description" content="mancang 的个人开发实验室：小工具、实验和学习笔记。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ec;
+      --surface: #fffdf8;
+      --text: #1d211c;
+      --muted: #687064;
+      --line: #ddd6c7;
+      --accent: #276749;
+      --accent-soft: #dcebe1;
+      --code: #17251d;
+      --code-text: #e8f2e9;
+      --shadow: 0 18px 50px rgba(55, 48, 32, .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111511;
+        --surface: #1a201b;
+        --text: #edf2ec;
+        --muted: #a8b3a7;
+        --line: #303a31;
+        --accent: #7fc79b;
+        --accent-soft: #22372a;
+        --code: #0c130e;
+        --code-text: #dff0e2;
+        --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; }
+    .brand { font-weight: 800; letter-spacing: -.03em; font-size: 1.25rem; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .links a:hover { color: var(--text); }
+    .hero { padding: 84px 0 56px; }
+    .eyebrow {
+      display: inline-block; padding: 5px 11px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); background: var(--surface); font-size: .88rem;
+    }
+    h1 { margin: 24px 0 18px; font-size: clamp(2.8rem, 8vw, 5.8rem); line-height: .98; letter-spacing: -.06em; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lead { max-width: 680px; color: var(--muted); font-size: 1.18rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-block; padding: 11px 18px; border-radius: 999px;
+      border: 1px solid var(--accent); text-decoration: none; font-weight: 700;
+    }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #102016; } }
+    section { padding: 52px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 460px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); margin: 0 0 16px; font-size: .95rem; }
+    label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: 7px; }
+    textarea, input {
+      width: 100%; border: 1px solid var(--line); border-radius: 13px;
+      background: var(--bg); color: var(--text); padding: 11px 12px;
+      font: inherit; font-size: .94rem;
+    }
+    textarea { min-height: 112px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      border: 1px solid var(--line); background: var(--accent-soft); color: var(--text);
+      border-radius: 999px; padding: 8px 13px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .output {
+      margin-top: 12px; padding: 12px; border-radius: 13px; background: var(--code); color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .86rem; white-space: pre-wrap; word-break: break-word; min-height: 46px;
+    }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .note { border-top: 2px solid var(--accent); padding-top: 18px; }
+    .note time { color: var(--muted); font-size: .88rem; }
+    .note h3 { margin: 7px 0; }
+    .note p { color: var(--muted); margin: 0; }
+    .about {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: start;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: clamp(24px, 5vw, 44px);
+    }
+    .about p { color: var(--muted); }
+    .facts { margin: 0; padding: 0; list-style: none; }
+    .facts li { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; }
+    .facts li:last-child { border-bottom: 0; }
+    .facts span { color: var(--muted); }
+    footer { padding: 36px 0 48px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 820px) {
+      .grid, .notes, .about { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .hero { padding-top: 56px; }
+      .links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="主导航">
+        <a class="brand" href="#top">man<span>cang</span></a>
+        <div class="links">
+          <a href="#tools">小工具</a>
+          <a href="#notes">笔记</a>
+          <a href="#about">关于</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <span class="eyebrow">个人项目 · 非商业 · 持续更新</span>
+      <h1>一个慢慢长大的<br><em>开发实验室</em></h1>
+      <p class="lead">你好，我是 huang。这里用来放我做的小工具、做的实验，以及学习软件开发时留下的笔记。东西不大，但都真实可用。</p>
+      <div class="actions">
+        <a class="button primary" href="#tools">试试小工具</a>
+        <a class="button" href="#notes">看看笔记</a>
+      </div>
+    </div>
+
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="section-head">
+        <h2 id="tools-title">随手能用的小工具</h2>
+        <p>全部在浏览器本地运行，不上传你的输入。开发时遇到的小麻烦，先做成工具留在这里。</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>JSON 格式化</h3>
+          <p>把挤成一团的 JSON 展开，或者压缩成一行，顺便检查语法。</p>
+          <label for="json-input">JSON</label>
+          <textarea id="json-input" spellcheck="false">{"name":"mancang","tools":["json","time","text"],"online":true}</textarea>
+          <div class="row">
+            <button type="button" id="json-format">格式化</button>
+            <button type="button" id="json-minify">压缩</button>
+          </div>
+          <div class="output" id="json-output" aria-live="polite">点上面的按钮试试。</div>
+        </article>
+
+        <article class="card">
+          <h3>时间戳转换</h3>
+          <p>在 Unix 时间戳和可读日期之间互转，支持秒和毫秒。</p>
+          <label for="time-input">时间戳</label>
+          <input id="time-input" inputmode="numeric" autocomplete="off">
+          <div class="row">
+            <button type="button" id="time-convert">转换成日期</button>
+            <button type="button" id="time-now">填入当前时间</button>
+          </div>
+          <div class="output" id="time-output" aria-live="polite">当前时间戳会显示在这里。</div>
+        </article>
+
+        <article class="card">
+          <h3>文本与 Base64</h3>
+          <p>统计字数，或者把文本编码、解码成 Base64，中文也可以。</p>
+          <label for="text-input">文本</label>
+          <textarea id="text-input" spellcheck="false">你好，mancang。</textarea>
+          <div class="row">
+            <button type="button" id="text-count">统计</button>
+            <button type="button" id="text-encode">Base64 编码</button>
+            <button type="button" id="text-decode">Base64 解码</button>
+          </div>
+          <div class="output" id="text-output" aria-live="polite">结果会显示在这里。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <h2 id="notes-title">学习笔记</h2>
+        <p>把踩过的坑写下来，下次就不用再踩一遍。</p>
+      </div>
+      <div class="notes">
+        <article class="note">
+          <time datetime="2026-12-31">2026 年 12 月 31 日</time>
+          <h3>免费域名到底免费在哪</h3>
+          <p>真正永久免费的顶级域名基本已经不存在了。还能长期用的是免费二级域名，比如 is-a.dev 和 EU.org。它们不用续费，但规则由社区定：is-a.dev 要有真实的个人开发站，EU.org 要人工审核。免费的代价是遵守规则和耐心等待。</p>
+        </article>
+        <article class="note">
+          <time datetime="2026-12-31">2026 年 12 月 31 日</time>
+          <h3>CNAME 和 NS 不是一回事</h3>
+          <p>CNAME 是把一个名字指向另一个名字，DNS 还在原服务商手里；NS 委派是把整个子域名的解析权交出去，权限大得多。所以 is-a.dev 对新用户的 NS 申请很严格，普通个人站用 CNAME 指向 GitHub Pages 或 Cloudflare Pages 就够了。</p>
+        </article>
+        <article class="note">
+          <time datetime="2026-12-31">2026 年 12 月 31 日</time>
+          <h3>静态站为什么适合个人主页</h3>
+          <p>一个 HTML 文件就能跑，不需要服务器和数据库，托管免费，加载也快。工具类功能用浏览器本地 JavaScript 就能完成，用户输入不出本机。个人站先把内容做真，再慢慢加功能。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="about">
+        <div>
+          <h2 id="about-title">关于这个站</h2>
+          <p>这是 huang 的个人网站，用来记录软件开发学习、保存自己做的小工具，并逐步整理成作品集。网站是非商业的个人项目，内容会随着学习和实验慢慢补充。</p>
+          <p>如果你也喜欢把小想法做成能用的东西，欢迎以后常来看看这里长成了什么样。</p>
+        </div>
+        <ul class="facts">
+          <li><span>站点</span><strong>mancang</strong></li>
+          <li><span>类型</span><strong>个人开发实验室</strong></li>
+          <li><span>内容</span><strong>工具 · 实验 · 笔记</strong></li>
+          <li><span>性质</span><strong>非商业</strong></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> mancang · 用一个 HTML 文件慢慢长大。</div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
+
+    function parseJson() {
+      return JSON.parse($("json-input").value);
+    }
+    $("json-format").addEventListener("click", () => {
+      try {
+        $("json-output").textContent = JSON.stringify(parseJson(), null, 2);
+      } catch (error) {
+        $("json-output").textContent = "JSON 语法有问题：" + error.message;
+      }
+    });
+    $("json-minify").addEventListener("click", () => {
+      try {
+        $("json-output").textContent = JSON.stringify(parseJson());
+      } catch (error) {
+        $("json-output").textContent = "JSON 语法有问题：" + error.message;
+      }
+    });
+
+    function showNow() {
+      const now = Date.now();
+      $("time-input").value = Math.floor(now / 1000);
+      $("time-output").textContent =
+        "当前时间：" + new Date(now).toLocaleString("zh-CN", { hour12: false }) +
+        "\n秒级时间戳：" + Math.floor(now / 1000) +
+        "\n毫秒级时间戳：" + now;
+    }
+    $("time-now").addEventListener("click", showNow);
+    $("time-convert").addEventListener("click", () => {
+      const raw = $("time-input").value.trim();
+      const value = Number(raw);
+      if (!raw || !Number.isFinite(value)) {
+        $("time-output").textContent = "请输入数字时间戳。";
+        return;
+      }
+      const ms = Math.abs(value) < 100000000000 ? value * 1000 : value;
+      const date = new Date(ms);
+      if (Number.isNaN(date.getTime())) {
+        $("time-output").textContent = "这个时间戳换算不出来，检查一下位数。";
+        return;
+      }
+      $("time-output").textContent =
+        "本地时间：" + date.toLocaleString("zh-CN", { hour12: false }) +
+        "\nISO 时间：" + date.toISOString();
+    });
+    showNow();
+
+    $("text-count").addEventListener("click", () => {
+      const text = $("text-input").value;
+      const lines = text === "" ? 0 : text.split(/\r\n|\r|\n/).length;
+      $("text-output").textContent =
+        "字符数：" + [...text].length +
+        "\n不含空格：" + [...text.replace(/\s/g, "")].length +
+        "\n行数：" + lines +
+        "\n字节数（UTF-8）：" + new TextEncoder().encode(text).length;
+    });
+    $("text-encode").addEventListener("click", () => {
+      const bytes = new TextEncoder().encode($("text-input").value);
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      $("text-output").textContent = btoa(binary);
+    });
+    $("text-decode").addEventListener("click", () => {
+      try {
+        const binary = atob($("text-input").value.trim());
+        const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+        $("text-output").textContent = new TextDecoder().decode(bytes);
+      } catch (error) {
+        $("text-output").textContent = "这串内容不是合法的 Base64。";
+      }
+    });
+  </script>
+</body>
+</html>
